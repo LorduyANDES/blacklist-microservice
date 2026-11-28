@@ -30,6 +30,14 @@ from locust import HttpUser, between, events, tag, task
 TOKEN = os.environ.get("STATIC_BEARER_TOKEN", "")
 APP_UUID = os.environ.get("APP_UUID", "3f0c1b9a-6d2e-4a1b-9c8d-5e7f2a1b3c4d")
 
+# Tiempo de reflexion entre peticiones de un mismo usuario, en segundos.
+# Se deja configurable porque es la palanca que de verdad aprieta al
+# contenedor: subir el numero de usuarios desde una sola maquina y a traves
+# de internet choca contra la latencia de ida y vuelta mucho antes de que el
+# servicio se inmute. Acortando la espera, cada usuario pide mas seguido.
+ESPERA_MIN = float(os.environ.get("ESPERA_MIN", "0.5"))
+ESPERA_MAX = float(os.environ.get("ESPERA_MAX", "2.0"))
+
 # Prefijo de los correos que crea la prueba. Sirve para distinguirlos de los
 # datos reales y para poder borrarlos despues de la corrida.
 PREFIJO = "carga"
@@ -56,7 +64,7 @@ class UsuarioNormal(HttpUser):
     que escribe. Los pesos de cada tarea definen esa proporcion.
     """
 
-    wait_time = between(0.5, 2.0)
+    wait_time = between(ESPERA_MIN, ESPERA_MAX)
     # Nueve de cada diez usuarios simulados son clientes bien programados.
     # Sin este peso Locust repartiria la mitad a cada clase y la tasa de
     # error quedaria en un 50% irreal.
@@ -132,7 +140,7 @@ class UsuarioQueSeEquivoca(HttpUser):
     del servicio.
     """
 
-    wait_time = between(1.0, 3.0)
+    wait_time = between(ESPERA_MIN * 2, ESPERA_MAX * 1.5)
     # Peso bajo frente al trafico normal: se instancia con --class-picker o
     # dejando que Locust reparta usuarios entre las dos clases.
     weight = 1
