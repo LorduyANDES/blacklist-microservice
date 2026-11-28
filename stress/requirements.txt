@@ -1,0 +1,4 @@
+# Dependencias de la prueba de estres. Van aparte de requirements-dev.txt a
+# proposito: CodeBuild instala las de desarrollo en cada construccion, y
+# locust no hace falta para ejecutar las pruebas unitarias.
+locust==2.47.0

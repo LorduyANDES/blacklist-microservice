@@ -35,3 +35,6 @@ postman/
 .ebextensions/
 Procfile
 buildspec.yml
+
+# Prueba de estres: no corre dentro del contenedor
+stress/
