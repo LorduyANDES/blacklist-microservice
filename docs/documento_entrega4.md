@@ -18,7 +18,7 @@
 | Repositorio GitHub | https://github.com/LorduyANDES/blacklist-microservice |
 | Aplicación sobre Fargate | http://blacklist-alb-1630846931.us-east-2.elb.amazonaws.com |
 | Documentación publicada de Postman | https://documenter.getpostman.com/view/59043927/2sBYHSy11e |
-| Video de sustentación | `[COMPLETAR: URL del video, máximo 10 minutos]` |
+| Video de sustentación | https://youtu.be/AjNCXbzP4ok |
 
 ---
 
